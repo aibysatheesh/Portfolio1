@@ -57,6 +57,12 @@ h1{font-size:clamp(60px,7.6vw,112px);line-height:.9;letter-spacing:-.05em;font-w
 .mini h3{font-size:24px;letter-spacing:-.02em;line-height:1.15}.mini button{min-height:48px;border:0;border-radius:12px;background:var(--soft);padding:10px 14px;font-weight:700;text-align:start}.mini button:hover{background:#e2e2e6}.mini button:active{transform:scale(.97)}
 .mini .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini .g small{display:block;font-weight:400;font-size:15px}.mini .tot{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:30px;border-top:2px solid var(--ink);padding-top:14px}.mini .tot span{font-size:18px}
 .mini .big{font-size:52px;line-height:.95;font-weight:800;letter-spacing:-.045em;flex:1;display:grid;align-content:center}.mini .fl{display:flex;gap:10px}.mini .fl button{flex:1;text-align:center;padding:10px 4px;font-size:16px}.mini [aria-pressed=true],.mini [aria-pressed=true]:hover{background:var(--ink);color:#fff}
+@property --a{syntax:"<color>";inherits:true;initial-value:#f29a12}@property --b{syntax:"<color>";inherits:true;initial-value:#b45200}
+.mini.ics{--a:#f29a12;--b:#b45200;position:relative;isolation:isolate;overflow:hidden;min-height:548px;color:#fff;background:radial-gradient(75% 60% at 50% 42%,var(--a),var(--b));transition:--a .7s,--b .7s}.ics h3,.ics .nm b{font-family:Fraunces,serif;font-weight:800;letter-spacing:0}
+.ics .ly{position:absolute;inset:0;z-index:-1;pointer-events:none}.ics .ly>i{position:absolute;inset:0;opacity:0;transform:translateX(75%) rotate(16deg);transition:opacity .5s,transform .8s var(--ease)}.ics .ly>.pre{transform:translateX(-75%) rotate(-16deg)}.ics .ly>.now{opacity:1;transform:none}
+.ics .cn img{position:absolute;left:0;right:0;top:74px;height:280px;width:auto;margin:auto;filter:drop-shadow(0 18px 22px #0005);animation:bob 4.5s ease-in-out infinite}.ics .fr img{position:absolute;filter:drop-shadow(0 10px 12px #0004);animation:flt 6s ease-in-out infinite}
+.ics .nm{margin-top:auto;text-align:center;display:grid;justify-items:center;line-height:1.2}.ics .nm b{font-size:30px}.ics .fl button{background:#ffffff2e;border-radius:99px}.ics .fl button:hover{background:#ffffff4d}.ics .fl [aria-pressed=true],.ics .fl [aria-pressed=true]:hover{background:#fff;color:#3a1d08}.ics>a{text-align:center;font-weight:600;padding:8px 0 2px}
+@media(prefers-reduced-motion:reduce){.ics .ly>i,.ics .ly>.pre{transform:none}}
 .mini .log{flex:1;display:flex;flex-direction:column;gap:10px}.mini .log p{padding:11px 15px;border-radius:16px;background:var(--soft);font-size:16px;max-width:88%;align-self:start}.mini .log .u{background:var(--v);color:#fff;align-self:end}
 @media(max-width:860px){.mk{grid-template-columns:minmax(0,1fr)}.ask q{min-height:4.7em}}
 </style>
@@ -311,22 +317,24 @@ all('.bugs button').forEach(e=>e.addEventListener('click',()=>{bug(+e.dataset.b)
 <script>{
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)');
 const steps=['Write the prompt','AI builds the first version','I test it and fix what breaks'];
+const ice=[['mango','Alphonso Mango',160,'#f29a12','#b45200','#ffd28a'],['rose','Rose Falooda',170,'#e0628a','#8c1d47','#ffc2d3'],['coffee','Filter Coffee',180,'#a8703f','#4a2a16','#dcc1a6']],spot=['left:4%;top:78px;width:74px;','right:5%;top:120px;width:76px;animation-delay:-2s','left:7%;top:262px;width:80px;animation-delay:-4s'],pick={mango:[1,2,3],rose:[1,3,0],coffee:[1,3,2]};
+const layer=(c,f)=>`<div class="ly ${c}" aria-hidden="true">${ice.map((x,i)=>`<i class="${i?'':'now'}">${f(x)}</i>`).join('')}</div>`;
 const A={
 bill:{bg:'#ffdf8a',q:'Make a billing app for my tea shop. Tap an item, show the total.',h:'<h3>Tea shop bill</h3><div class="g">'+[['Tea',12],['Coffee',15],['Vadai',10],['Samosa',15]].map(x=>`<button data-p="${x[1]}">${x[0]}<small>₹${x[1]}</small></button>`).join('')+'</div><button data-p="0">Clear the bill</button><p class="tot" aria-live="polite"><span id="cnt">Tap an item</span><b id="tot">₹0</b></p>'},
-ice:{bg:'#ffb13d',q:'Make an ice cream site. Change the whole colour with every flavour.',h:'<h3>Ice cream shop</h3><p class="big" id="fl" aria-live="polite">Alphonso mango</p><div class="fl"><button data-f="Alphonso mango|#ffb13d" aria-pressed="true">Mango</button><button data-f="Rose milk|#ff9fb8" aria-pressed="false">Rose</button><button data-f="Filter coffee|#c39a78" aria-pressed="false">Coffee</button></div>'},
+ice:{bg:'#ffd28a',q:'Make an ice cream site. Change the whole colour with every flavour.',h:'<h3>Ice cream shop</h3>'+layer('cn',x=>`<img src="img/kulir/cone_${x[0]}.webp" alt="">`)+layer('fr',x=>spot.map((s,j)=>`<img src="img/kulir/ing_${x[0]}_${pick[x[0]][j]}.webp" alt="" style="${s}">`).join(''))+'<p class="nm" aria-live="polite"><b id="fl">Alphonso Mango</b><span id="pr">₹160 a cone</span></p><div class="fl">'+['Mango','Rose','Coffee'].map((x,i)=>`<button data-f="${i}" aria-pressed="${!i}">${x}</button>`).join('')+'</div><a href="#more">See the full version</a>'},
 bot:{bg:'#cfcaff',q:'Make a chatbot that answers from my shop’s policy, and never guesses.',h:'<h3>Shop assistant</h3><div class="log" id="log" aria-live="polite"><p>Hi! What would you like to know?</p></div><button data-a="Yes. You can return it within 14 days of delivery.">Can I return my order?</button><button data-a="I can’t find that in the shop policy, so I won’t guess. I’ll ask the owner.">Do you ship to Mars?</button>'}};
 let t,n=0,sum=0,used=0;
 function go(k,quick){clearTimeout(t);const a=A[k];n=sum=0;$('ideas').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
- $('mini').innerHTML=a.h;const parts=[...$('mini').children];
+ $('mini').className=k==='ice'?'mini ics':'mini';$('mini').removeAttribute('style');$('mini').innerHTML=a.h;const parts=[...$('mini').children];
  const st=d=>$('st').innerHTML=steps.map((s,i)=>`<li class="${i<d?'on':''}">${s}<b>${i<d?'Done':''}</b></li>`).join('');
  if(quick||calm.matches){$('q').textContent=a.q;st(3);$('out').style.setProperty('--bg',a.bg);return}
- parts.forEach(p=>p.classList.add('hid'));$('out').style.setProperty('--bg','#dcdce1');st(0);let i=0,j=0;
+ parts.forEach(p=>p.classList.add('hid'));if(k==='ice'){$('mini').style.setProperty('--a','#fff');$('mini').style.setProperty('--b','#fff')}$('out').style.setProperty('--bg','#dcdce1');st(0);let i=0,j=0;
  const show=()=>{if(j<parts.length){parts[j++].classList.remove('hid');t=setTimeout(show,260)}else{st(2);t=setTimeout(()=>st(3),700)}};
- const type=()=>{$('q').textContent=a.q.slice(0,i+=2);if(i<a.q.length)t=setTimeout(type,34);else{st(1);$('out').style.setProperty('--bg',a.bg);t=setTimeout(show,350)}};type()}
+ const type=()=>{$('q').textContent=a.q.slice(0,i+=2);if(i<a.q.length)t=setTimeout(type,34);else{st(1);$('mini').removeAttribute('style');$('out').style.setProperty('--bg',a.bg);t=setTimeout(show,350)}};type()}
 $('ideas').addEventListener('click',e=>{const b=e.target.closest('button');if(b){used=1;go(b.dataset.k)}});
 $('mini').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.p){if(+d.p){n++;sum+=+d.p}else n=sum=0;$('tot').textContent='₹'+sum;$('cnt').textContent=n?n+(n>1?' items':' item'):'Tap an item'}
- else if(d.f){const[x,c]=d.f.split('|');$('fl').textContent=x;$('out').style.setProperty('--bg',c);b.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b))}
+ else if(d.f){const x=ice[+d.f];$('fl').textContent=x[1];$('pr').textContent=`₹${x[2]} a cone`;$('mini').style.setProperty('--a',x[3]);$('mini').style.setProperty('--b',x[4]);$('out').style.setProperty('--bg',x[5]);$('mini').querySelectorAll('.ly').forEach(l=>[...l.children].forEach((e,i)=>e.className=i===+d.f?'now':i<+d.f?'pre':''));b.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b))}
  else if(d.a){$('log').innerHTML='';for(const[x,c]of[[b.textContent,'u'],[d.a,'']]){const p=document.createElement('p');p.className=c;p.textContent=x;$('log').append(p)}}});
 go('bill',1);
 if('IntersectionObserver'in window&&!calm.matches){const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();if(!used&&!n)go('bill')}},{threshold:.35});o.observe($('mk'))}
