@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kulir Scoops</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Outfit:wght@400;500;600&family=Catamaran:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6ea,#1b1310);--ink:light-dark(#2a1a12,#f6ebdf);--mut:light-dark(#6b5446,#bda899);--line:light-dark(#ecdcc8,#3a2a22);--c1:#e8870e;--c2:#a84f00;--acc:#fff3c4;--hero-ink:#fff8ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
+.ta{font-family:Catamaran,sans-serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+img{display:block;max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hero{position:relative;height:100svh;min-height:620px;max-height:1000px;overflow:hidden;color:var(--hero-ink);isolation:isolate}
+#bg{position:absolute;inset:0;z-index:-2;background:radial-gradient(120% 90% at 50% 45%,var(--c1),var(--c2))}
+#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 48%,rgba(255,255,255,.22),transparent 70%)}
+nav{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:28px;padding:18px clamp(16px,4vw,48px)}
+.logo{display:flex;align-items:baseline;gap:8px;color:inherit;text-decoration:none;font:800 24px/1 Fraunces,serif}
+.logo small{font:600 15px Catamaran,sans-serif;opacity:.85}
+nav ul{display:flex;gap:24px;list-style:none;margin:0 auto;padding:0}
+nav ul a{color:inherit;text-decoration:none;opacity:.88;font-weight:500}
+nav ul a:hover{opacity:1}
+.bag{position:relative;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:inherit;display:grid;place-items:center}
+.bag b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:var(--c2);font-size:12px;display:grid;place-items:center;padding:0 5px}
+#words{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#words span{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);font:800 clamp(90px,21vw,330px)/.8 Fraunces,serif;letter-spacing:-.02em;color:rgba(255,255,255,.16);white-space:nowrap;opacity:0}
+#stage{position:absolute;inset:0;pointer-events:none}
+.cone{position:absolute;left:50%;top:52%;height:min(68vh,640px);will-change:transform,opacity;opacity:0}
+.cone img{height:100%;width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.28));animation:bob 4.5s ease-in-out infinite}
+.shadow{position:absolute;left:50%;top:calc(52% + min(34vh,320px));width:min(16vw,170px);height:22px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(rgba(0,0,0,.35),transparent 70%);animation:sh 4.5s ease-in-out infinite}
+.ing{position:absolute;will-change:transform,opacity;opacity:0}
+.ing img{width:100%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.22));animation:float 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+@keyframes sh{50%{transform:scale(.85);opacity:.7}}
+@keyframes float{50%{transform:translateY(-12px) rotate(6deg)}}
+#track{position:absolute;inset:0;z-index:2;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y}
+#track::-webkit-scrollbar{display:none}
+#track.drag{cursor:grabbing;scroll-snap-type:none}
+.panel{flex:0 0 100%;scroll-snap-align:start;position:relative}
+.info{position:absolute;left:clamp(16px,6vw,90px);top:50%;transform:translateY(-50%);width:min(30vw,380px)}
+.info .ta{font-size:19px;opacity:.9}
+.info h2{font-size:clamp(40px,4.4vw,62px);margin:6px 0 14px}
+.info p{margin:0 0 18px;font-size:17px;opacity:.92}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tags span{border:1.5px solid rgba(255,255,255,.5);border-radius:99px;padding:5px 12px;font-size:14px}
+.buy{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.price{font:800 34px Fraunces,serif}
+.price small{font:500 14px Outfit,sans-serif;opacity:.8}
+.btn{border:0;border-radius:99px;padding:14px 26px;background:#fff;color:var(--c2);font-weight:600;min-height:48px;box-shadow:0 10px 24px rgba(0,0,0,.18);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+#card{position:absolute;z-index:4;right:clamp(16px,4vw,64px);top:50%;transform:translateY(-50%);width:min(25vw,310px);padding:22px;border-radius:24px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#card h3{font-size:22px;margin-bottom:14px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:16px}
+.seg button,.top button{border:1.5px solid rgba(255,255,255,.45);background:transparent;color:inherit;border-radius:14px;padding:8px 4px;min-height:44px;font-size:14px;line-height:1.2}
+.seg button[aria-pressed=true],.top button[aria-pressed=true]{background:#fff;color:var(--c2);border-color:#fff}
+.top{display:grid;gap:6px;margin-bottom:16px}
+.top button{display:flex;justify-content:space-between;padding:8px 14px}
+.qty{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.qty div{display:flex;align-items:center;gap:12px}
+.qty button{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:inherit;font-size:20px}
+#total{font:800 26px Fraunces,serif}
+#card .btn{width:100%}
+#rail{position:absolute;z-index:4;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px;border-radius:99px;background:rgba(0,0,0,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#rail button{border:0;background:transparent;color:inherit}
+.arr{width:44px;height:44px;border-radius:50%;font-size:20px;background:rgba(255,255,255,.16)!important}
+.th{width:52px;height:52px;border-radius:50%;padding:4px;display:grid;place-items:center;position:relative;transition:transform .3s,background .3s}
+.th img{height:44px;width:auto}
+.th[aria-current=true]{background:rgba(255,255,255,.95);transform:translateY(-6px)}
+.th[aria-current=true]::after{content:"";position:absolute;bottom:-10px;left:50%;width:6px;height:6px;border-radius:50%;background:#fff;transform:translateX(-50%)}
+#prog{position:absolute;left:24px;right:24px;bottom:-1px;height:2px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:#fff}
+.hint{position:absolute;z-index:3;left:50%;bottom:98px;transform:translateX(-50%);font-size:14px;opacity:.85;pointer-events:none}
+#toast{position:fixed;z-index:20;left:50%;top:84px;transform:translate(-50%,-20px);background:#fff;color:#2a1a12;border-radius:16px;padding:12px 18px;box-shadow:0 14px 34px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.35s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){
+ nav ul{display:none}nav .bag{margin-left:auto}
+ .cone{top:36%;height:min(40vh,380px)}.shadow{top:calc(36% + min(20vh,190px))}
+ .info{left:16px;right:16px;width:auto;top:auto;bottom:108px;transform:none}
+ .info h2{font-size:36px;margin:2px 0 8px}.info p{font-size:15px;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .tags{display:none}.price{font-size:28px}
+ #card{display:none}#words span{top:34%}.hint{display:none}
+ .th{width:38px;height:38px;padding:2px}.th img{height:32px}.arr{width:40px;height:40px}#rail{gap:2px;bottom:14px;padding:6px}#thumbs{gap:2px!important}
+}
+</style>
+<header id="hero" aria-label="Flavours">
+  <div id="bg"></div>
+  <div id="words" aria-hidden="true"></div>
+  <nav>
+    <a class="logo" href="#hero">Kulir Scoops <small>குளிர்</small></a>
+    <ul><li><a href="#menu">Flavours</a></li><li><a href="#story">Our story</a></li><li><a href="#visit">Parlours</a></li></ul>
+    <button class="bag" id="bagBtn" aria-label="Bag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b id="bagN">0</b></button>
+  </nav>
+  <div id="stage" aria-hidden="true"><div class="shadow"></div></div>
+  <div id="track" tabindex="0" aria-label="Swipe to change flavour"></div>
+  <aside id="card" aria-label="Make it yours">
+    <h3>Make it yours</h3>
+    <div class="seg" id="fmt"></div>
+    <div class="top" id="tops"></div>
+    <div class="qty"><span>Quantity</span><div><button id="qm" aria-label="Less">−</button><b id="qn">1</b><button id="qp" aria-label="More">+</button></div></div>
+    <div class="qty"><span>Total</span><span id="total"></span></div>
+    <button class="btn" id="add2">Add to bag</button>
+  </aside>
+  <div class="hint">Swipe, drag or use the arrows to taste the next flavour</div>
+  <div id="rail"><button class="arr" id="prev" aria-label="Previous flavour">‹</button><div id="thumbs" style="display:flex;gap:6px"></div><button class="arr" id="next" aria-label="Next flavour">›</button><div id="prog"><i></i></div></div>
+</header>
+<div id="toast" role="status"></div>
+
+<style>
+section{padding:clamp(56px,9vw,110px) clamp(16px,4vw,48px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.sh h2{font-size:clamp(34px,4.6vw,52px)}
+.sh p{margin:0;color:var(--mut);max-width:440px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:16px}
+.fl{border:0;border-radius:26px;padding:22px 16px 18px;color:#fff8ee;text-align:left;display:grid;gap:4px;transition:transform .25s}
+.fl:hover{transform:translateY(-6px) rotate(-1deg)}
+.fl img{height:190px;width:auto;margin:0 auto 10px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.25))}
+.fl b{font:800 21px Fraunces,serif}
+.fl span{font-size:15px;opacity:.9}
+</style>
+<section id="menu"><div class="wrap">
+  <div class="sh"><h2>Six scoops, one city</h2><p>Every flavour starts with something you would find in a Chennai kitchen or a beach cart. Tap one to see it up close.</p></div>
+  <div id="grid"></div>
+</div></section>
+
+<style>
+#story{background:light-dark(#2a1a12,#120c09);color:#fff6ea}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(20px,4vw,48px);align-items:start}
+.st h2{font-size:clamp(34px,4.6vw,52px);grid-column:1/-1;max-width:760px}
+.st div b{display:block;font:800 clamp(40px,5vw,60px)/1 Fraunces,serif;color:#ffc94a;margin-bottom:8px}
+.st div p{margin:0;opacity:.85}
+</style>
+<section id="story"><div class="wrap st">
+  <h2>Churned in small batches, served the same day</h2>
+  <div><b>18 hrs</b><p>From fresh milk to your cone. Each tub is made the morning it is sold.</p></div>
+  <div><b>0</b><p>Eggs, artificial colours or flavour essence. The colour you see comes from the fruit, the coffee or the cocoa.</p></div>
+  <div><b>6</b><p>Flavours at a time, so every one gets our full attention. A new one joins each season.</p></div>
+</div></section>
+
+<style>
+#visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;align-items:center}
+#visit h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:12px}
+#visit p{color:var(--mut);margin:0 0 20px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 220px;font:inherit;font-size:16px;padding:14px 18px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:inherit;min-height:48px}
+form .btn{background:#e8870e;color:#fff}
+#fmsg{margin-top:12px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1.5px solid var(--line);border-radius:99px;padding:10px 18px;font-weight:500}
+footer{padding:28px clamp(16px,4vw,48px);border-top:1px solid var(--line);color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section id="visit"><div class="wrap">
+  <div><h2>Parlours opening across Chennai</h2><p>Leave your email and we will tell you when the first counter opens near you.</p>
+    <form id="news"><input type="email" required placeholder="you@example.com" aria-label="Email"><button class="btn">Notify me</button></form><div id="fmsg" role="status"></div></div>
+  <div class="chips"><span>Besant Nagar</span><span>Anna Nagar</span><span>Velachery</span><span>T. Nagar</span><span>Vandalur</span><span>OMR</span></div>
+</div></section>
+<footer><span>Kulir Scoops · குளிர் ஸ்கூப்ஸ்</span><span>Demo brand made for a design video. Sample prices, no real orders or payments.</span></footer>
+
+<script>
+{
+const F=[
+ {k:'mango',n:'Alphonso Mango',ta:'அல்போன்சா மாம்பழம்',w:'MANGO',d:'Ratnagiri Alphonso pulp churned with fresh cream. Sunny, thick and just sweet enough.',t:['Real fruit','Eggless'],p:160,c1:'#f29a12',c2:'#b45200'},
+ {k:'rose',n:'Rose Falooda',ta:'ரோஸ் ஃபலூடா',w:'FALOODA',d:'Rose syrup, sabja seeds and crushed pistachio folded into pink milk. The beach treat, now in a cone.',t:['Sabja seeds','Pistachio'],p:170,c1:'#e0628a',c2:'#8c1d47'},
+ {k:'coffee',n:'Filter Coffee',ta:'ஃபில்டர் காபி',w:'KAAPI',d:'Strong decoction from a steel filter, a ribbon of jaggery caramel and roasted beans on top.',t:['Jaggery caramel','Real decoction'],p:180,c1:'#a8703f',c2:'#4a2a16'},
+ {k:'choco',n:'Choco Fudge',ta:'சாக்லேட் ஃபட்ஜ்',w:'FUDGE',d:'Dark cocoa ice cream under a pour of hot fudge, with chocolate chunks and toasted hazelnut.',t:['70% cocoa','Hazelnut'],p:190,c1:'#6e402a',c2:'#26120a'},
+ {k:'straw',n:'Strawberry Swirl',ta:'ஸ்ட்ராபெர்ரி ஸ்விர்ல்',w:'BERRY',d:'Ooty strawberries rippled through vanilla cream, finished with white chocolate shavings.',t:['Ooty berries','White choc'],p:170,c1:'#ec4a5c',c2:'#900e2a'},
+ {k:'coco',n:'Tender Coconut',ta:'இளநீர்',w:'ELANEER',d:'Tender coconut flesh and a splash of elaneer in a light, cool scoop. Summer in a cone.',t:['Fresh elaneer','Light'],p:160,c1:'#4fa56a',c2:'#1b5233'}
+];
+// slot: x%, y%, size (vh), depth, rotation
+const SL=[[31,70,18,1.25,-12],[35,20,12,.65,16],[66,18,13,.85,-14],[70,58,16,1.1,10],[45,9,8,.45,24],[60,80,10,.75,-20]];
+const SLm=[[18,52,11,1.2,-12],[20,14,8,.6,16],[80,12,9,.8,-14],[82,48,11,1.1,10],[8,30,6,.4,24],[70,62,7,.7,-20]];
+const N=F.length,$=s=>document.querySelector(s);
+const track=$('#track'),stage=$('#stage'),words=$('#words'),hero=$('#hero');
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let mob=innerWidth<=900;
+track.innerHTML=F.map((f,i)=>`<div class="panel"><div class="info"><div class="ta">${f.ta}</div><h2>${f.n}</h2><p>${f.d}</p><div class="tags">${f.t.map(x=>`<span>${x}</span>`).join('')}</div><div class="buy"><span class="price">₹${f.p} <small>/ cone</small></span><button class="btn add1" data-i="${i}">Add to bag</button></div></div></div>`).join('');
+words.innerHTML=F.map(f=>`<span>${f.w}</span>`).join('');
+const ingSrc=i=>Array.from({length:6},(_,j)=>`../img/kulir/ing_${F[i].k}_${j}.webp`);
+stage.insertAdjacentHTML('beforeend',F.map((f,i)=>ingSrc(i).map((s,j)=>`<div class="ing" data-i="${i}" data-j="${j}"><img src="${s}" alt="" style="animation-delay:${-(i*1.3+j*.9)}s" onerror="this.parentNode.remove()"></div>`).join('')+`<div class="cone" data-i="${i}"><img src="../img/kulir/cone_${f.k}.webp" alt="${f.n} ice cream cone"></div>`).join(''));
+$('#thumbs').innerHTML=F.map((f,i)=>`<button class="th" data-i="${i}" aria-label="${f.n}"><img src="../img/kulir/cone_${f.k}.webp" alt=""></button>`).join('');
+$('#grid').innerHTML=F.map((f,i)=>`<button class="fl" data-i="${i}" style="background:linear-gradient(160deg,${f.c1},${f.c2})"><img src="../img/kulir/cone_${f.k}.webp" alt="" loading="lazy"><b>${f.n}</b><span class="ta">${f.ta}</span><span>₹${f.p} a cone</span></button>`).join('');
+const cones=[...stage.querySelectorAll('.cone')],ings=[...stage.querySelectorAll('.ing')],wd=[...words.children],panels=[...track.querySelectorAll('.info')],ths=[...document.querySelectorAll('.th')];
+const hex=h=>[1,3,5].map(o=>parseInt(h.slice(o,o+2),16)),mix=(a,b,t)=>'rgb('+hex(a).map((v,k)=>Math.round(v+(hex(b)[k]-v)*t)).join(',')+')';
+let p=0,cur=-1,mx=0,my=0,tx=0,ty=0;
+function layout(){mob=innerWidth<=900;for(const e of ings){const s=(mob?SLm:SL)[e.dataset.j];e.style.left=s[0]+'%';e.style.top=s[1]+'%';e.style.width=s[2]+'vh';e.style.marginLeft=e.style.marginTop=(-s[2]/2)+'vh';e._s=s}}
+function frame(){
+ mx+=(tx-mx)*.08;my+=(ty-my)*.08;
+ const W=innerWidth,i0=Math.max(0,Math.min(N-1,Math.floor(p))),t=p-i0,i1=Math.min(N-1,i0+1);
+ hero.style.setProperty('--c1',mix(F[i0].c1,F[i1].c1,t));hero.style.setProperty('--c2',mix(F[i0].c2,F[i1].c2,t));
+ for(const c of cones){const d=c.dataset.i-p,a=Math.abs(d);if(a>1.6){c.style.opacity=0;continue}
+  c.style.opacity=Math.max(0,1-a*1.1);c.style.transform=`translate(-50%,-50%) translate(${d*W*.42+mx*-10}px,${a*a*60+my*-8}px) rotate(${d*-16}deg) scale(${1-.3*Math.min(1,a)})`}
+ for(const e of ings){const d=e.dataset.i-p,a=Math.abs(d),s=e._s;if(a>1.2){e.style.opacity=0;continue}
+  const dz=s[3],dir=(s[0]<50?-1:1);
+  e.style.opacity=Math.max(0,1-a*1.6);e.style.transform=`translate(${d*W*.55*dz+a*dir*120*dz+mx*dz*26}px,${a*(s[1]<50?-1:1)*90*dz+my*dz*20}px) rotate(${s[4]+d*60}deg) scale(${1+a*.5*dz})`}
+ wd.forEach((w,i)=>{const d=i-p,a=Math.abs(d);w.style.opacity=Math.max(0,1-a*1.5);w.style.transform=`translate(-50%,-50%) translateX(${d*W*.25}px)`});
+ panels.forEach((x,i)=>x.style.opacity=Math.max(0,1-Math.abs(i-p)*1.8));
+ const r=Math.round(p);if(r!==cur){cur=r;ths.forEach((b,i)=>b.setAttribute('aria-current',i===r));price()}
+ if(Math.abs(tx-mx)>.002||Math.abs(ty-my)>.002||busy)requestAnimationFrame(frame);else ticking=false;
+}
+let ticking=false,busy=false;const kick=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
+track.addEventListener('scroll',()=>{p=track.scrollLeft/track.clientWidth;kick()},{passive:true});
+hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;kick()});
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+function go(i,dur=950){i=(i+N)%N;const from=track.scrollLeft,to=i*track.clientWidth;if(rm){track.scrollLeft=to;return}
+ busy=true;track.classList.add('drag');const t0=performance.now();
+ (function st(now){const k=Math.min(1,(now-t0)/dur);track.scrollLeft=from+(to-from)*ease(k);if(k<1)requestAnimationFrame(st);else{track.classList.remove('drag');busy=false;kick()}})(t0);kick()}
+// drag with mouse
+let dx=null,sl=0,lastX=0,vx=0;
+track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('button'))return;dx=e.clientX;sl=track.scrollLeft;lastX=e.clientX;vx=0;track.classList.add('drag');track.setPointerCapture(e.pointerId);hold()});
+track.addEventListener('pointermove',e=>{if(dx===null)return;track.scrollLeft=sl-(e.clientX-dx)*1.2;vx=e.clientX-lastX;lastX=e.clientX});
+track.addEventListener('pointerup',e=>{if(dx===null)return;const w=track.clientWidth,moved=dx-e.clientX;dx=null;let i=Math.round(track.scrollLeft/w);if(Math.abs(moved)>40&&Math.abs(i-sl/w)<.5)i+=moved>0?1:-1;if(vx<-8)i=Math.ceil(track.scrollLeft/w);if(vx>8)i=Math.floor(track.scrollLeft/w);go(Math.max(0,Math.min(N-1,i)),600)});
+// controls
+$('#prev').onclick=()=>{hold();go(cur-1)};$('#next').onclick=()=>{hold();go(cur+1)};
+ths.forEach(b=>b.onclick=()=>{hold();go(+b.dataset.i)});
+document.querySelectorAll('.fl').forEach(b=>b.onclick=()=>{hero.scrollIntoView({behavior:rm?'auto':'smooth'});hold();setTimeout(()=>go(+b.dataset.i,1100),rm?0:450)});
+addEventListener('keydown',e=>{if(hero.getBoundingClientRect().bottom<100||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'){e.preventDefault();hold();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();hold();go(cur-1)}});
+// autoplay
+const prog=$('#prog i');let held=0,auto=!rm,t0a=performance.now();
+function hold(){held=performance.now();t0a=held+6000}
+(function ap(now){if(auto){const k=(now-t0a)/5200;if(k>=0)prog.style.width=Math.min(100,k*100)+'%';if(k>=1&&!document.hidden&&!busy&&dx===null){go(cur+1,1100);t0a=now+1100;prog.style.width='0'}}requestAnimationFrame(ap)})(performance.now());
+$('#card').addEventListener('pointerenter',hold);
+// configurator
+const FM=[['Cone',1],['Cup',1.1],['Family tub',3.4]],TP=[['Extra scoop',60],['Choco dip',30],['Nut crunch',20]];
+let fm=0,tp=new Set(),q=1,bag=0;
+$('#fmt').innerHTML=FM.map((x,i)=>`<button aria-pressed="${i===0}" data-i="${i}">${x[0]}</button>`).join('');
+$('#tops').innerHTML=TP.map((x,i)=>`<button aria-pressed="false" data-i="${i}"><span>${x[0]}</span><span>+₹${x[1]}</span></button>`).join('');
+$('#fmt').onclick=e=>{const b=e.target.closest('button');if(!b)return;fm=+b.dataset.i;[...$('#fmt').children].forEach(x=>x.setAttribute('aria-pressed',x===b));price()};
+$('#tops').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;tp.has(i)?tp.delete(i):tp.add(i);b.setAttribute('aria-pressed',tp.has(i));price()};
+$('#qm').onclick=()=>{q=Math.max(1,q-1);price()};$('#qp').onclick=()=>{q=Math.min(20,q+1);price()};
+const unit=()=>Math.round(F[cur].p*FM[fm][1]/10)*10+[...tp].reduce((s,i)=>s+TP[i][1],0);
+function price(){$('#qn').textContent=q;$('#total').textContent='₹'+(unit()*q).toLocaleString('en-IN')}
+const toast=$('#toast');let tt;function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)}
+function add(n,label){bag+=n;$('#bagN').textContent=bag;say(`Added ${label} to your bag`)}
+$('#add2').onclick=()=>{hold();add(q,`${q} × ${F[cur].n} ${FM[fm][0].toLowerCase()}`)};
+track.addEventListener('click',e=>{const b=e.target.closest('.add1');if(b){hold();add(1,`1 × ${F[b.dataset.i].n} cone`)}});
+$('#bagBtn').onclick=()=>say(bag?`${bag} item${bag>1?'s':''} in your bag. Checkout is off in this demo.`:'Your bag is empty. Pick a flavour.');
+$('#news').onsubmit=e=>{e.preventDefault();$('#fmsg').textContent='Thanks! This is a demo, so no email was sent.';e.target.reset()};
+addEventListener('resize',()=>{layout();track.scrollLeft=cur*track.clientWidth;kick()});
+layout();p=0;kick();
+}
+</script>
+</body>
+</html>
